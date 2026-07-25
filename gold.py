@@ -84,8 +84,7 @@ gold_task = gold_task[
         "ResolutionDays",
         "CompletedFlag",
         "OverdueFlag",
-        "OnTimeFlag",
-        "CompletedWithDueDateFlag"
+        "OnTimeFlag"
     ]
 ]
 
@@ -110,8 +109,7 @@ gold_kpi_summary = (
         TotalActualHours=("ActualHours", "sum"),
         AvgResolutionDays=("ResolutionDays", "mean"),
         OverdueTasks=("OverdueFlag", "sum"),
-        OnTimeCompletedTasks=("OnTimeFlag", "sum"),
-        CompletedWithDueDateTasks=("CompletedWithDueDateFlag", "sum")
+        OnTimeCompletedTasks=("OnTimeFlag", "sum")
     )
 )
 
@@ -120,9 +118,9 @@ gold_kpi_summary["CompletionRatePct"] = (
     (gold_kpi_summary["TasksCompleted"] / gold_kpi_summary["TotalTasksAssigned"]) * 100
 ).round(2)
 
-# KPI-007: On-Time Completion Rate (%) = (OnTimeCompletedTasks / CompletedWithDueDateTasks) * 100
+# KPI-007: On-Time Completion Rate (%) = (OnTimeCompletedTasks / TasksCompleted) * 100
 gold_kpi_summary["OnTimeCompletionRatePct"] = (
-    (gold_kpi_summary["OnTimeCompletedTasks"] / gold_kpi_summary["CompletedWithDueDateTasks"].replace(0, pd.NA)) * 100
+    (gold_kpi_summary["OnTimeCompletedTasks"] / gold_kpi_summary["TasksCompleted"].replace(0, pd.NA)) * 100
 ).fillna(0).round(2)
 
 gold_kpi_summary["AvgResolutionDays"] = gold_kpi_summary["AvgResolutionDays"].round(2)
@@ -191,3 +189,5 @@ print("On Time Tasks   (KPI-007)       :", gold_task["OnTimeFlag"].sum())
 print("=" * 60)
 print("Gold Layer Execution Completed Successfully.")
 print("=" * 60)
+
+print("completed")
